@@ -1,0 +1,212 @@
+/* ==========================================================
+   全站共用样式：Home 和 Teaching 两页都引用这个文件，
+   改这里一次，两页同时生效。
+   ========================================================== */
+
+/* ====== 颜色 ====== */
+:root {
+  --bg: #ffffff;        /* 页面背景：白色（导航栏、论文部分都留白） */
+  --panel: #efefef;     /* 只有照片 + 简介那一块用浅灰底 */
+  --text: #222222;      /* 正文文字 */
+  --muted: #666666;     /* 次要文字（合作者、会议等） */
+  --line: #cfcfcf;      /* 分隔线 */
+  --link: #333333;      /* 链接颜色 */
+}
+
+/* ====== 字体和字号 ======
+   全站统一 Times New Roman。
+   只有两处更大：主页灰色部分上面的大标题 Aijia Zhang（.page-title）
+   和小章节标题（.section-title），其他所有文字（包括导航栏）都是同一个字号（--base）。 */
+:root {
+  --base: 18px;         /* 统一正文字号 */
+  --title: 30px;        /* 主页大标题 Aijia Zhang */
+  --section: 24px;      /* 小章节标题 */
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: var(--base); }
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Times New Roman", Times, serif;
+  font-size: var(--base);
+  line-height: 1.6;
+}
+
+/* 让标题、按钮、摘要开关等也用同一字体和字号 */
+h1, h2, h3, p, ul, li, a, summary, button {
+  font-family: inherit;
+  font-size: inherit;
+}
+h1, h2, h3, p { margin: 0; font-weight: normal; }
+
+a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
+a:hover { color: #000; }
+
+/* ====== 导航栏：左边 Aijia Zhang，右边 Home / Teaching，字号一样、不加粗 ====== */
+.nav {
+  background-color: var(--bg);
+}
+.nav-inner {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.nav-brand {
+  text-decoration: none;
+  color: var(--text);
+}
+.nav-brand:hover { color: var(--text); }
+.nav-links { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+.nav-links a { text-decoration: none; color: var(--muted); }
+.nav-links a:hover { color: var(--text); }
+.nav-links a.active { color: var(--text); font-weight: bold; }
+
+/* ====== 页面主体 ====== */
+.page {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 36px 20px 64px;
+}
+
+.section-title {
+  font-size: var(--section);
+  font-weight: bold;
+  margin-top: 48px;
+  margin-bottom: 20px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ====== 首页大标题（灰色部分上面）====== */
+.page-head {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 32px 20px 20px;
+}
+.page-title {
+  text-align: center;
+  font-size: var(--title);
+  font-weight: bold;
+  line-height: 1.2;
+}
+
+/* ====== 首页：照片 + 介绍（唯一有浅灰底的一块，左右铺满整个窗口）====== */
+.intro-band {
+  background-color: var(--panel);
+  padding: 32px 0;
+  position: relative;   /* 让阴影盖在上下白色区域之上 */
+  /* 立体感阴影：下方较明显，上方很淡；不想要就删掉这一行 */
+  box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.16), 0 -4px 10px -8px rgba(0, 0, 0, 0.07);
+}
+.intro {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 340px 1fr;   /* 340px = 照片宽度 */
+  gap: 40px;
+  align-items: center;                /* 照片和文字上下居中对齐 */
+}
+.photo {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+.intro p + p { margin-top: 14px; }
+.welcome { font-weight: bold; }
+
+/* 照片正下方：信封 | SSRN | LinkedIn（白底图标 + 深灰描边） */
+.icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+}
+.icons a {
+  display: inline-flex;
+  align-items: center;
+  color: #333;
+  text-decoration: none;
+}
+.icons a:hover { color: #000; }
+.icons svg { width: 26px; height: 26px; }
+.icons svg.icon-li { width: 17px; height: 17px; }   /* LinkedIn 方块：和信封看起来一样大 */
+.icons .ssrn { font-weight: bold; }
+.icons .sep { color: #9a9a9a; }
+
+/* 手机等窄屏：照片放到文字上方 */
+@media (max-width: 680px) {
+  .intro { grid-template-columns: 1fr; gap: 24px; }
+  .photo-col { max-width: 280px; }
+  .intro-band { padding: 24px 0; }
+}
+
+/* ====== Working Papers ======
+   每篇是一个 bullet：标题（+括号说明）→ Abstract 开关 → 会议列表（缩进、深灰） */
+.paper-list { margin: 0; padding-left: 0; list-style: none; }   /* 文章标题前不加 bullet */
+.paper { margin-bottom: 26px; }
+.paper-title { font-weight: bold; }
+.paper-title > a { color: var(--text); text-decoration: none; }
+.paper-title > a:hover { text-decoration: underline; }
+
+/* 标题后面括号里的文字：(Job Market Paper)、(with ...) —— 黑色、不加粗、不斜体 */
+.tag, .coauthor { font-weight: normal; font-style: normal; color: var(--text); }
+.coauthor a { color: var(--text); white-space: nowrap; }  /* 名字不会被拆成两行 */
+
+/* 摘要下拉菜单（紧挨着标题） */
+details { margin-top: 2px; }
+summary {
+  cursor: pointer;
+  color: var(--link);
+  list-style: none;
+  display: inline-block;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "\25B8\00a0"; }                /* ▸ 收起时 */
+details[open] summary::before { content: "\25BE\00a0"; }  /* ▾ 展开时 */
+summary:hover { text-decoration: underline; }
+.abstract {
+  margin-top: 8px;
+  padding: 4px 16px;
+  border-left: 3px solid var(--line);
+  text-align: justify;
+}
+
+/* 每篇论文下的会议列表：整体深灰、斜体、往里缩进，无底色 */
+.pres {
+  margin-top: 8px;
+  margin-left: 24px;
+  color: #555555;
+  font-style: italic;
+}
+.pres-head { font-weight: normal; }
+.pres-list { margin: 2px 0 0; padding-left: 22px; list-style-type: square; }
+.pres-list li { margin-bottom: 2px; }
+
+/* Selected Work in Progress：标题加粗，括号文字同上 */
+.wip-list { margin: 0; padding-left: 22px; list-style-type: disc; }
+.wip-list li { margin-bottom: 10px; }
+
+/* ====== Teaching 页 ====== */
+.teach-org { font-weight: bold; }
+.teach-level { font-weight: bold; margin-top: 20px; }
+.course-list { margin: 6px 0 0; padding-left: 22px; list-style-type: square; }
+.course-list li { margin-bottom: 6px; }
+.duty-list { margin: 4px 0 8px; padding-left: 22px; list-style-type: circle; }
+
+/* Teaching 大标题下面的横线 */
+.page-title.underlined {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
