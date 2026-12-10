@@ -89,7 +89,7 @@ a:hover { color: #000; }
 .page-head {
   max-width: 920px;
   margin: 0 auto;
-  padding: 40px 20px 24px;
+  padding: 64px 20px 44px;   /* 大标题上方 64px、下方 44px 留白 */
 }
 .page-title {
   text-align: center;
