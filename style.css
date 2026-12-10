@@ -123,6 +123,8 @@ a:hover { color: #000; }
   border-radius: 4px;
 }
 .intro p + p { margin-top: 14px; }
+/* 简介文字两端对齐；hyphens 让长单词在行尾自动断开，避免字间距被拉得太大 */
+.intro p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
 .welcome { font-weight: bold; }
 
 /* 照片正下方：信封 | SSRN | LinkedIn（白底图标 + 深灰描边） */
@@ -148,6 +150,7 @@ a:hover { color: #000; }
 /* 手机等窄屏：照片放到文字上方 */
 @media (max-width: 680px) {
   .intro { grid-template-columns: 1fr; gap: 24px; }
+  .intro p { text-align: left; }   /* 手机屏幕太窄，两端对齐会出现大空隙，改回左对齐 */
   .photo-col { max-width: 280px; }
   .intro-band { padding: 24px 0; }
 }
