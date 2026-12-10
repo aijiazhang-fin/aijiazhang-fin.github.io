@@ -10,14 +10,10 @@
 </head>
 <body>
 
-  <!-- ============ 导航栏（Home 和 Teaching 两页都有，改了记得两页一起改）============ -->
+  <!-- ====== 左上角的名字（点它回到页面顶部）====== -->
   <nav class="nav">
     <div class="nav-inner">
       <a class="nav-brand" href="index.html">Aijia Zhang</a>
-      <ul class="nav-links">
-        <li><a class="active" href="index.html">Home</a></li>
-        <li><a href="teaching.html">Teaching</a></li>
-      </ul>
     </div>
   </nav>
 
@@ -49,8 +45,7 @@
         <div>
           <p class="welcome">Welcome!</p>
           <p>
-            I am a PhD candidate in Finance at the Adam Smith Business School, University of Glasgow,
-            where I also got my master&rsquo;s degree.
+            I am a PhD candidate in Finance at the Adam Smith Business School, University of Glasgow.
             I am on the academic job market in 2026&ndash;2027.
           </p>
           <p>
@@ -69,7 +64,16 @@
     </div>
   </section>
 
+  <!-- ====== 简介下面的两个切换标签：点哪个就显示哪个 ====== -->
+  <div class="tabs" role="tablist">
+    <button class="tab active" role="tab" aria-selected="true" data-tab="research">Research</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="teaching">Teaching</button>
+  </div>
+
   <main class="page">
+
+  <!-- ================= Research 标签的内容 ================= -->
+  <section class="panel" id="panel-research" role="tabpanel">
 
     <!-- ====== Working Papers（点 Abstract 展开摘要）====== -->
     <h2 class="section-title" style="margin-top:0">Working Papers</h2>
@@ -172,6 +176,56 @@
       </li>
     </ul>
 
+  </section>
+
+  <!-- ================= Teaching 标签的内容 ================= -->
+  <section class="panel" id="panel-teaching" role="tabpanel" hidden>
+    <p>I have teaching experience as a Graduate Teaching Assistant at the Adam Smith Business School, University of Glasgow.</p>
+
+    <p class="teach-level">Postgraduate level</p>
+    <ul class="course-list">
+      <li>ACCFIN5203 Foundations of International Corporate Finance (2023/2024, 2025/2026, 2026/2027)
+        <ul class="duty-list">
+          <li>Led tutorial groups within a postgraduate course of over 300 students</li>
+          <li>Independently marked group coursework and final examination scripts</li>
+        </ul>
+      </li>
+    </ul>
+
+    <p class="teach-level">Undergraduate level</p>
+    <ul class="course-list">
+      <li>ACCFIN4070 Corporate Finance (2026/2027)
+        <ul class="duty-list">
+          <li>Delivered tutorials on agency conflicts, valuation, and mergers and acquisitions</li>
+          <li>Assessed coursework and examination scripts and provided written feedback to students</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
   </main>
+
+  <!-- 切换标签的小脚本：点 Research / Teaching 显示对应内容；
+       网址末尾带 #teaching 时（例如 aijiazhang-fin.github.io/#teaching）直接打开 Teaching -->
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.tab');
+      function show(name) {
+        tabs.forEach(function (t) {
+          var on = t.dataset.tab === name;
+          t.classList.toggle('active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          document.getElementById('panel-' + t.dataset.tab).hidden = !on;
+        });
+      }
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          show(t.dataset.tab);
+          history.replaceState(null, '', t.dataset.tab === 'research' ? location.pathname : '#' + t.dataset.tab);
+        });
+      });
+      if (location.hash === '#teaching') show('teaching');
+    })();
+  </script>
 </body>
 </html>

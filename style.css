@@ -78,7 +78,7 @@ a:hover { color: #000; }
 }
 
 .section-title {
-  font-size: var(--section);
+  font-size: 19px;   /* Working Papers / Selected Work in Progress */
   font-weight: bold;
   margin-top: 48px;
   margin-bottom: 20px;
@@ -90,7 +90,7 @@ a:hover { color: #000; }
 .page-head {
   max-width: 920px;
   margin: 0 auto;
-  padding: 32px 20px 20px;
+  padding: 32px 20px 24px;
 }
 .page-title {
   text-align: center;
@@ -154,6 +154,31 @@ a:hover { color: #000; }
   .photo-col { max-width: 280px; }
   .intro-band { padding: 24px 0; }
 }
+
+/* ====== 简介下面的切换标签：Research | Teaching ======
+   选中的那个：黑色加粗 + 下方黑线；没选中的：灰色 */
+.tabs {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 36px 20px 0;
+  display: flex;
+  justify-content: center;
+  gap: 56px;
+}
+.tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 4px 2px 6px;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 18px;
+  text-transform: uppercase;   /* 全大写 */
+  letter-spacing: 0.08em;
+}
+.tab:hover { color: var(--text); }
+.tab.active { color: var(--text); font-weight: bold; border-bottom-color: var(--text); }
+.panel[hidden] { display: none; }
 
 /* ====== Working Papers ======
    每篇是一个 bullet：标题（+括号说明）→ Abstract 开关 → 会议列表（缩进、深灰） */
